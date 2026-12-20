@@ -437,8 +437,9 @@ def main() -> int:
             fg = int(_user32.GetForegroundWindow())
             if not fg or fg == int(bar.winId()) or fg == int(overlay.winId()):
                 return
-            title = engine_stub.get_window_text(fg).lower()
-            if title and "antigravity" not in title and "updive" not in title:
+            _, proc = engine_stub.get_window_pid_and_process(fg)
+            proc_l = (proc or "").lower()
+            if proc_l and "antigravity" not in proc_l and "python" not in proc_l:
                 state["last_app_hwnd"] = fg
         except Exception:
             pass
@@ -607,10 +608,17 @@ def main() -> int:
 
     def _find_antigravity_hwnd() -> int | None:
         wins = engine_stub.enumerate_windows(include_minimized=True)
+        browser_procs = ("chrome.exe", "msedge.exe", "firefox.exe", "brave.exe", "opera.exe", "vivaldi.exe", "arc.exe")
+        # 1. Always prefer the actual Antigravity IDE executable (never a browser tab whose title mentions "Antigravity")
         for w in wins:
-            title = w["title"].lower()
-            proc = w["process"].lower()
-            if "antigravity" in title or "antigravity" in proc:
+            proc = (w.get("process") or "").lower()
+            if "antigravity" in proc:
+                return int(w["hwnd"])
+        # 2. Fallback: match by title only for non-browser processes
+        for w in wins:
+            title = (w.get("title") or "").lower()
+            proc = (w.get("process") or "").lower()
+            if "antigravity" in title and proc not in browser_procs:
                 return int(w["hwnd"])
         return None
 
@@ -642,7 +650,7 @@ def main() -> int:
                 try:
                     pyperclip.copy(text)
                     engine_stub.focus_window(hwnd=ag_hwnd, action="focus")
-                    time.sleep(0.14)
+                    time.sleep(0.22)
 
                     # Click directly inside Antigravity's bottom-right chat input box
                     ag_rect = engine_stub.get_window_rect(ag_hwnd)
