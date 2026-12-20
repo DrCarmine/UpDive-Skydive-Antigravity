@@ -507,7 +507,9 @@ def main() -> int:
                     )
                     with urllib.request.urlopen(req, timeout=12) as resp:
                         body = resp.read().decode("utf-8", errors="ignore")
-                    text = sr_google.OutputParser().parse(body).strip()
+                    text = sr_google.OutputParser(
+                        show_all=False, with_confidence=False
+                    ).parse(body).strip()
                     if text:
                         _dbg(f"STT recognized: {text!r}")
                         bridge.stt_transcript.emit(text)
