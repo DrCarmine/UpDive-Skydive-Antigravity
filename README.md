@@ -1,6 +1,8 @@
 # UpDive — AI Desktop Control for Antigravity IDE
 
-**UpDive** è un plugin per **Antigravity IDE** (con app standalone opzionale) che porta l'esperienza di controllo desktop interattivo in tempo reale su Windows: visione dello schermo, **Windows UI Automation**, overlay trasparente interattivo, cursore AI dedicato, annotazioni visive e controllo vocale hands-free — **senza alcuna API key esterna** quando usato tramite Antigravity.
+**UpDive** è un plugin open-source per **Antigravity IDE** (con app standalone opzionale) ispirato al funzionamento di **Skydive** di ChatGPT/OpenAI: porta il controllo desktop visivo e vocale su Windows direttamente dentro Antigravity, combinando visione dello schermo, **Windows UI Automation**, overlay trasparente interattivo, cursore AI dedicato, annotazioni sullo schermo e chat vocale hands-free — **senza alcuna API key esterna** quando usato tramite Antigravity.
+
+> **Come funziona rispetto a Skydive**: proprio come Skydive, UpDive permette all'assistente AI di osservare il desktop, evidenziare elementi con annotazioni visive, muovere un cursore AI dedicato, controllare i programmi installati e dialogare con te a voce — con interruzione immediata tramite `STOP`, `Esc` o movimento del mouse. *(UpDive è un progetto indipendente per Antigravity IDE, non affiliato a OpenAI.)*
 
 ---
 

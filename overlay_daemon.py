@@ -27,6 +27,8 @@ import pyautogui
 import pyperclip
 import sounddevice as sd
 import speech_recognition as sr
+import urllib.request
+from speech_recognition.recognizers import google as sr_google
 from PySide6.QtCore import QObject, QPoint, Qt, QTimer, Signal
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QLabel, QLineEdit, QPushButton, QWidget
 
@@ -490,8 +492,22 @@ def main() -> int:
         def _transcribe_async(pcm_bytes: bytes) -> None:
             def _run() -> None:
                 try:
-                    audio_data = sr.AudioData(pcm_bytes, STT_SAMPLE_RATE, 2)
-                    text = recognizer.recognize_google(audio_data, language="it-IT").strip()
+                    # Send raw 16-bit PCM (audio/l16) directly via HTTP — ZERO flac-win32.exe
+                    # subprocess, so it NEVER fails with WinError 50 under pythonw/DETACHED_PROCESS.
+                    url = sr_google.create_request_builder(
+                        endpoint=sr_google.ENDPOINT,
+                        key=None,
+                        language="it-IT",
+                        filter_level=0,
+                    ).build_url()
+                    req = urllib.request.Request(
+                        url,
+                        data=pcm_bytes,
+                        headers={"Content-Type": f"audio/l16; rate={STT_SAMPLE_RATE}"},
+                    )
+                    with urllib.request.urlopen(req, timeout=12) as resp:
+                        body = resp.read().decode("utf-8", errors="ignore")
+                    text = sr_google.OutputParser().parse(body).strip()
                     if text:
                         _dbg(f"STT recognized: {text!r}")
                         bridge.stt_transcript.emit(text)
