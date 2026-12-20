@@ -1,0 +1,11 @@
+{
+  "name": "skydive-desktop",
+  "displayName": "UpDive - Skydive for Antigravity IDE",
+  "description": "Control your Windows desktop and installed applications directly from Antigravity using screen capture, Windows UI Automation, live visual overlay, window management, voice feedback, and mouse/keyboard input.",
+  "version": "1.0.0",
+  "suggestedPrompts": [
+    "Elenca le finestre aperte e fai uno screenshot dello schermo principale",
+    "Apri Blocco Note e scrivi un promemoria con la data di oggi",
+    "Ispeziona gli elementi UI della finestra attiva per aiutarmi ad automatizzare un'operazione"
+  ]
+}

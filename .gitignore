@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+*.log
+~$*
+skydive_config.json
+skydive_stop.flag
+create_updive_deck.py
+UpDive_Presentazione.pptx
