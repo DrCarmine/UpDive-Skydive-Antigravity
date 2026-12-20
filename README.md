@@ -9,6 +9,10 @@
 
 ![UpDive Overlay & Floating Bar Demo](assets/updive_demo.png)
 
+### Live Demo / Demo dal vivo
+* **Watch Demo Video (MP4 — 1920×1200, English PowerPoint created live)**: [UpDive_Demo_EN.mp4](https://github.com/DrCarmine/UpDive/releases/download/v1.0.0/UpDive_Demo_EN.mp4) *(also in [`assets/UpDive_Demo_EN.mp4`](assets/UpDive_Demo_EN.mp4))*
+* **Download Generated Presentation (PPTX)**: [UpDive_Demo_EN.pptx](https://github.com/DrCarmine/UpDive/releases/download/v1.0.0/UpDive_Demo_EN.pptx) *(also in [`assets/UpDive_Demo_EN.pptx`](assets/UpDive_Demo_EN.pptx))*
+
 ---
 
 ## 🇬🇧 English
