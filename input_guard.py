@@ -1,7 +1,7 @@
 """
-Global hotkey & physical-input override guard (Skydive-style safety).
+Global hotkey & physical-input override guard (UpDive-style safety).
 
-- Ctrl+Alt+Space: toggle Skydive floating bar / live listening.
+- Ctrl+Alt+Space: toggle UpDive floating bar / live listening.
 - Esc (single while AI is acting, or double-tap within 0.6s): instant STOP.
 - Physical mouse movement (>55px while AI is executing & not synthetic): instant STOP.
 """
@@ -110,7 +110,7 @@ class InputGuard:
         px, py = self._last_mouse_pos
         self._last_mouse_pos = (x, y)
 
-        # Ignore synthetic moves performed by Skydive itself
+        # Ignore synthetic moves performed by UpDive itself
         if now <= self._engine.ai_moving_until:
             return
 

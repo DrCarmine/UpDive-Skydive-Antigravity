@@ -1,11 +1,11 @@
 """
-Skydive Overlay Companion Daemon for the Antigravity MCP Plugin (zero API key).
+UpDive Overlay Companion Daemon for the Antigravity MCP Plugin (zero API key).
 
 Runs as a lightweight singleton PySide6 process listening on 127.0.0.1:47621 (JSON lines).
 Displays:
 - Full-screen transparent click-through ScreenOverlay (glowing border, dedicated AI cursor,
   click ripples, and box/circle/arrow/label annotations).
-- Compact sleek Antigravity Skydive Mini-Bar with status, Clear, Voice (Win+H), and STOP (Esc).
+- Compact sleek Antigravity UpDive Mini-Bar with status, Clear, Voice (Win+H), and STOP (Esc).
 - Global Esc / physical mouse override that writes a stop flag for the MCP server.
 """
 
@@ -43,8 +43,8 @@ STT_START_RMS = 0.016
 STT_CONT_RMS = 0.012
 STT_SILENCE_CHUNKS = 20  # 2.0 seconds of silence after speech
 STT_MAX_CHUNKS = 250  # 25 seconds max single utterance
-STOP_FLAG_PATH = Path(__file__).resolve().parent / "skydive_stop.flag"
-MUTE_FLAG_PATH = Path(__file__).resolve().parent / "skydive_mute.flag"
+STOP_FLAG_PATH = Path(__file__).resolve().parent / "updive_stop.flag"
+MUTE_FLAG_PATH = Path(__file__).resolve().parent / "updive_mute.flag"
 DEBUG_LOG_PATH = Path(__file__).resolve().parent / "overlay_debug.log"
 _user32 = ctypes.windll.user32
 
@@ -78,7 +78,7 @@ class _ClickWakeLineEdit(QLineEdit):
 
 
 class CompactAntigravityBar(QWidget):
-    """Compact Skydive-style floating pill with built-in dictation input & 2s auto-send."""
+    """Compact UpDive-style floating pill with built-in dictation input & 2s auto-send."""
 
     stop_clicked = Signal()
     clear_clicked = Signal()
@@ -94,7 +94,7 @@ class CompactAntigravityBar(QWidget):
         self._continuous_mode: bool = False
         self._is_speaking: bool = False
         self.last_dictation_activity: float = 0.0
-        self.setWindowTitle("SkydiveBar")
+        self.setWindowTitle("UpDiveBar")
         self.setWindowFlags(
             Qt.WindowType.FramelessWindowHint
             | Qt.WindowType.WindowStaysOnTopHint
@@ -155,7 +155,7 @@ class CompactAntigravityBar(QWidget):
         self.dot.setStyleSheet("color: #38BDF8; font-size: 13px;")
         row.addWidget(self.dot)
 
-        self.status_lbl = QLabel("Skydive • Pronto")
+        self.status_lbl = QLabel("UpDive • Pronto")
         self.status_lbl.setStyleSheet(
             "color: #F1F5F9; font-family: 'Segoe UI'; font-size: 12px; font-weight: 600; padding-right: 4px;"
         )
@@ -183,7 +183,7 @@ class CompactAntigravityBar(QWidget):
 
         self.winh_btn = QPushButton("🎙️")
         self.winh_btn.setFixedWidth(32)
-        self.winh_btn.setToolTip("Apri/riattiva manualmente la dettatura di Windows (Win+H) su Skydive")
+        self.winh_btn.setToolTip("Apri/riattiva manualmente la dettatura di Windows (Win+H) su UpDive")
         self.winh_btn.clicked.connect(lambda: self.activate_for_dictation(trigger_win_h=True))
         row.addWidget(self.winh_btn)
 
@@ -263,7 +263,7 @@ class CompactAntigravityBar(QWidget):
         self.tts_toggled.emit(checked)
 
     def set_speaking(self, speaking: bool) -> None:
-        """Anti-echo guard: block auto-send & clear echoed dictation while Skydive is speaking."""
+        """Anti-echo guard: block auto-send & clear echoed dictation while UpDive is speaking."""
         self._is_speaking = speaking
         if speaking:
             self._silence_timer.stop()
@@ -279,10 +279,10 @@ class CompactAntigravityBar(QWidget):
             if self._continuous_mode:
                 self.set_status("🔴 In ascolto...", "#38BDF8", reposition=False)
             else:
-                self.set_status("Skydive • Pronto", "#34D399", reposition=False)
+                self.set_status("UpDive • Pronto", "#34D399", reposition=False)
 
     def _on_input_clicked(self) -> None:
-        """Clicking the input box focuses SkydiveBar without accidentally toggling Win+H off."""
+        """Clicking the input box focuses UpDiveBar without accidentally toggling Win+H off."""
         self.activate_for_dictation(trigger_win_h=False)
 
     def extend_silence_for_speech(self) -> None:
@@ -436,7 +436,7 @@ def main() -> int:
             if not fg or fg == int(bar.winId()) or fg == int(overlay.winId()):
                 return
             title = engine_stub.get_window_text(fg).lower()
-            if title and "antigravity" not in title and "skydive" not in title:
+            if title and "antigravity" not in title and "updive" not in title:
                 state["last_app_hwnd"] = fg
         except Exception:
             pass
@@ -686,7 +686,7 @@ def main() -> int:
         else:
             rearm_timer.stop()
             state["awaiting_rearm"] = False
-            bar.set_status("Skydive • Pronto", "#38BDF8")
+            bar.set_status("UpDive • Pronto", "#38BDF8")
 
     def _trigger_stop(reason: str) -> None:
         try:
@@ -749,14 +749,14 @@ def main() -> int:
             )
             if not bar.isVisible():
                 bar.show()
-            bar.set_status(f"Skydive • {msg.get('kind', 'azione')}", "#38BDF8")
+            bar.set_status(f"UpDive • {msg.get('kind', 'azione')}", "#38BDF8")
             return
         if cmd == "acting_done":
             engine_stub.is_acting = False
             if bar.continuous_mode and not bar.is_speaking:
                 bar.set_status("🔴 In ascolto...", "#38BDF8")
             else:
-                bar.set_status("Skydive • Pronto", "#34D399")
+                bar.set_status("UpDive • Pronto", "#34D399")
             return
         if cmd == "annotate":
             _clear_stop_flag()
@@ -783,7 +783,7 @@ def main() -> int:
         if cmd == "set_overlay":
             visible = bool(msg.get("visible", True))
             active_border = bool(msg.get("active_border", True))
-            status = str(msg.get("status", "Skydive • Attivo"))
+            status = str(msg.get("status", "UpDive • Attivo"))
             if visible:
                 _clear_stop_flag()
                 overlay.show()

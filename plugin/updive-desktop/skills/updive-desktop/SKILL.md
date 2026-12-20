@@ -1,20 +1,20 @@
 ---
-name: skydive-desktop
-description: Control the local Windows desktop and installed applications via the skydive-desktop MCP server with live Skydive visual overlay (glowing border, dedicated AI cursor, annotations, STOP bar), UI Automation, screenshots, mouse/keyboard, and local Windows TTS. Use whenever the user asks to interact with native desktop apps or automate GUI workflows on Windows.
+name: updive-desktop
+description: Control the local Windows desktop and installed applications via the updive-desktop MCP server with live UpDive visual overlay (glowing border, dedicated AI cursor, annotations, STOP bar), UI Automation, screenshots, mouse/keyboard, and local Windows TTS. Use whenever the user asks to interact with native desktop apps or automate GUI workflows on Windows.
 ---
 
-# Skydive Desktop Control Workflow (Antigravity MCP — Zero API Key)
+# UpDive Desktop Control Workflow (Antigravity MCP — Zero API Key)
 
-Use the `skydive-desktop` MCP tools to observe, annotate, and control native Windows applications accurately and safely.
+Use the `updive-desktop` MCP tools to observe, annotate, and control native Windows applications accurately and safely.
 
 ## Recommended Loop
 
 1. **Orient first**: Call `list_windows` and/or `get_screen_info` to see what is open and what monitors exist.
 2. **Show visual feedback**:
-   - `mouse_action` automatically displays the Skydive glowing screen border, dedicated `"Skydive"` AI cursor, click ripples, and compact STOP/Voice bar.
+   - `mouse_action` automatically displays the UpDive glowing screen border, dedicated `"UpDive"` AI cursor, click ripples, and compact STOP/Voice bar.
    - Use `draw_annotation(kind="box"|"circle"|"arrow"|"label", x, y, ...)` to highlight buttons, menus, or guide the user on screen!
    - Use `set_overlay(visible=False)` when a workflow is finished if the user wants the screen clear.
-   - Use `speak(text=...)` at the end of every turn during an active Skydive session to deliver a concise 1–2 sentence spoken summary (local Windows SAPI5 TTS, zero API key, automatic anti-echo + mute button `🔊`/`🔇` on the floating bar).
+   - Use `speak(text=...)` at the end of every turn during an active UpDive session to deliver a concise 1–2 sentence spoken summary (local Windows SAPI5 TTS, zero API key, automatic anti-echo + mute button `🔊`/`🔇` on the floating bar).
 3. **Focus or launch the target app**:
    - If the app is already open, call `focus_window(title_substring=...)` or `focus_window(hwnd=...)`.
    - If not open, call `launch_app(command=...)` and then `list_windows` to get its `hwnd`.

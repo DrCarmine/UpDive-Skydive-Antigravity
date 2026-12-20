@@ -1,8 +1,8 @@
 """
-Skydive Desktop Control — Antigravity MCP Server for Windows (Zero API Key).
+UpDive Desktop Control — Antigravity MCP Server for Windows (Zero API Key).
 
 Provides screen capture, Windows UI Automation inspection, window management,
-application launching, mouse/keyboard control, real-time Skydive visual overlay
+application launching, mouse/keyboard control, real-time UpDive visual overlay
 (glowing border, dedicated AI cursor, click ripples, on-screen annotations, STOP bar),
 and local Windows SAPI5 voice feedback (TTS) over MCP stdio.
 """
@@ -28,7 +28,7 @@ warnings.filterwarnings("ignore")
 logging.basicConfig(
     level=logging.INFO,
     stream=sys.stderr,
-    format="[skydive-desktop] %(levelname)s: %(message)s",
+    format="[updive-desktop] %(levelname)s: %(message)s",
 )
 logging.getLogger("comtypes").setLevel(logging.ERROR)
 
@@ -45,11 +45,11 @@ from PIL import Image as PILImage
 IPC_HOST = "127.0.0.1"
 IPC_PORT = 47621
 BASE_DIR = Path(__file__).resolve().parent
-STOP_FLAG_PATH = BASE_DIR / "skydive_stop.flag"
-MUTE_FLAG_PATH = BASE_DIR / "skydive_mute.flag"
+STOP_FLAG_PATH = BASE_DIR / "updive_stop.flag"
+MUTE_FLAG_PATH = BASE_DIR / "updive_mute.flag"
 OVERLAY_SCRIPT = BASE_DIR / "overlay_daemon.py"
 
-mcp = MCPServer("skydive-desktop")
+mcp = MCPServer("updive-desktop")
 
 
 # ---------------------------------------------------------------------------
@@ -135,7 +135,7 @@ engine = DesktopEngine(on_cursor_event=_on_cursor_event)
 def get_screen_info() -> dict[str, Any]:
     """Return all connected monitors (physical pixel bounds), active window, and current cursor position."""
     info = engine.get_screen_info()
-    info["failsafe"] = "Sposta il mouse in (0,0), premi Esc, o clicca STOP sulla barra Skydive."
+    info["failsafe"] = "Sposta il mouse in (0,0), premi Esc, o clicca STOP sulla barra UpDive."
     return info
 
 
@@ -297,7 +297,7 @@ def mouse_action(
     scroll_amount: int = 0,
     duration: float = 0.14,
 ) -> dict[str, Any]:
-    """Perform a mouse action in physical screen coordinates while showing the Skydive AI cursor & click ripple."""
+    """Perform a mouse action in physical screen coordinates while showing the UpDive AI cursor & click ripple."""
     stopped = _check_user_stop_flag()
     if stopped:
         return {"ok": False, "error": f"Interrotto dall'utente: {stopped}"}
@@ -355,7 +355,7 @@ def draw_annotation(
     color: str = "#38BDF8",
     duration: float = 6.0,
 ) -> dict[str, Any]:
-    """Draw a Skydive visual annotation (box, circle, arrow, or text label) on the transparent desktop overlay."""
+    """Draw a UpDive visual annotation (box, circle, arrow, or text label) on the transparent desktop overlay."""
     ok = _send_overlay(
         {
             "cmd": "annotate",
@@ -377,7 +377,7 @@ def draw_annotation(
 
 @mcp.tool()
 def clear_annotations() -> dict[str, Any]:
-    """Clear all visual annotations currently displayed on the Skydive overlay."""
+    """Clear all visual annotations currently displayed on the UpDive overlay."""
     ok = _send_overlay({"cmd": "clear"}, auto_launch=False)
     return {"ok": ok}
 
@@ -385,10 +385,10 @@ def clear_annotations() -> dict[str, Any]:
 @mcp.tool()
 def set_overlay(
     visible: bool = True,
-    status: str = "Antigravity Skydive • Attivo",
+    status: str = "Antigravity UpDive • Attivo",
     active_border: bool = True,
 ) -> dict[str, Any]:
-    """Show or hide the Skydive transparent overlay, glowing screen border, and compact STOP/Voice bar."""
+    """Show or hide the UpDive transparent overlay, glowing screen border, and compact STOP/Voice bar."""
     if visible and STOP_FLAG_PATH.exists():
         STOP_FLAG_PATH.unlink(missing_ok=True)
     ok = _send_overlay(

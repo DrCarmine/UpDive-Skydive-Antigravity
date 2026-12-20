@@ -1,4 +1,4 @@
-"""End-to-end MCP stdio test for the upgraded Skydive overlay + 13 tools."""
+"""End-to-end MCP stdio test for the upgraded UpDive overlay + 13 tools."""
 
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 """
-End-to-end test for the Skydive Desktop Control MCP server.
+End-to-end test for the UpDive Desktop Control MCP server.
 Connects over real MCP stdio transport, lists tools, exercises screen info,
 window listing, screenshot capture, launching Notepad, UI Automation inspection,
 Unicode typing, verification screenshot, and clean teardown.
@@ -39,7 +39,7 @@ async def run_tests() -> None:
         args=[str(SERVER_PY)],
     )
 
-    print("1) Connecting to skydive-desktop MCP server over stdio...")
+    print("1) Connecting to updive-desktop MCP server over stdio...")
     async with stdio_client(server_params) as (read, write):
         async with ClientSession(read, write) as session:
             await session.initialize()
@@ -146,7 +146,7 @@ async def run_tests() -> None:
             )
             assert click_res and click_res.get("ok"), f"mouse_action failed: {click_res}"
 
-            test_text = "Test Skydive Desktop Plugin OK! Accenti: àèìòù €"
+            test_text = "Test UpDive Desktop Plugin OK! Accenti: àèìòù €"
             type_res = _parse_text_result(
                 await session.call_tool(
                     "keyboard_action",

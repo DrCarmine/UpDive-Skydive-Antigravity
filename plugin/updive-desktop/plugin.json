@@ -1,6 +1,6 @@
 {
-  "name": "skydive-desktop",
-  "displayName": "UpDive - Skydive for Antigravity IDE",
+  "name": "updive-desktop",
+  "displayName": "UpDive — AI Desktop Control for Antigravity IDE",
   "description": "Control your Windows desktop and installed applications directly from Antigravity using screen capture, Windows UI Automation, live visual overlay, window management, voice feedback, and mouse/keyboard input.",
   "version": "1.0.0",
   "suggestedPrompts": [

@@ -1,5 +1,5 @@
 """
-Shared Windows Desktop Automation Engine for Skydive Desktop & Antigravity MCP.
+Shared Windows Desktop Automation Engine for UpDive Desktop & Antigravity MCP.
 
 DPI-aware screen capture, Win32 window management, Windows UI Automation,
 mouse/keyboard input with Italian Unicode support, and instant abort/override hooks.
@@ -161,7 +161,7 @@ class DesktopEngine:
             if not user32.IsWindowVisible(hwnd):
                 return True
             title = self.get_window_text(hwnd).strip()
-            if not title or title in ("SkydiveOverlay", "SkydiveBar"):
+            if not title or title in ("UpDiveOverlay", "UpDiveBar"):
                 return True
             is_minimized = bool(user32.IsIconic(hwnd))
             if is_minimized and not include_minimized:

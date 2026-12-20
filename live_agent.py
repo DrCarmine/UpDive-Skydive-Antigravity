@@ -1,5 +1,5 @@
 """
-Real-time bidirectional Gemini Live API agent for Skydive Desktop.
+Real-time bidirectional Gemini Live API agent for UpDive Desktop.
 
 Streams live microphone audio (16 kHz PCM) + live desktop frames (JPEG) to Gemini Live API,
 plays native AI voice output (24 kHz PCM) with instant barge-in/stop flush, and executes
@@ -209,12 +209,12 @@ class LiveAgentController(QObject):
             self.log_message.emit(
                 "<span style='color:#F87171'>Configura prima la tua <b>GEMINI_API_KEY</b> nelle Impostazioni (⚙).</span>"
             )
-            self.status_changed.emit(False, "Skydive • API Key mancante")
+            self.status_changed.emit(False, "UpDive • API Key mancante")
             return
 
         self._engine.clear_stop()
-        self.status_changed.emit(False, "Skydive • Connessione...")
-        self._thread = threading.Thread(target=self._run_loop, name="SkydiveLiveThread", daemon=True)
+        self.status_changed.emit(False, "UpDive • Connessione...")
+        self._thread = threading.Thread(target=self._run_loop, name="UpDiveLiveThread", daemon=True)
         self._thread.start()
 
     def stop(self) -> None:
@@ -226,7 +226,7 @@ class LiveAgentController(QObject):
             except Exception:
                 pass
         self._connected = False
-        self.status_changed.emit(False, "Skydive • Disconnesso")
+        self.status_changed.emit(False, "UpDive • Disconnesso")
 
     def emergency_stop(self, reason: str = "Fermato dall'utente") -> None:
         self._engine.request_stop()
@@ -234,7 +234,7 @@ class LiveAgentController(QObject):
         self.clear_annotations_requested.emit()
         self.log_message.emit(f"<span style='color:#F87171'><b>STOP:</b> {reason}</span>")
         if self._connected:
-            self.status_changed.emit(True, "Skydive • In pausa (pronto)")
+            self.status_changed.emit(True, "UpDive • In pausa (pronto)")
 
     def send_text(self, text: str) -> None:
         self._engine.clear_stop()
@@ -256,7 +256,7 @@ class LiveAgentController(QObject):
         finally:
             self._connected = False
             self.flush_audio_output()
-            self.status_changed.emit(False, "Skydive • Pronto")
+            self.status_changed.emit(False, "UpDive • Pronto")
             try:
                 loop.close()
             except Exception:
@@ -275,7 +275,7 @@ class LiveAgentController(QObject):
         primary = screen_info["monitors"][1] if len(screen_info["monitors"]) > 1 else screen_info["monitors"][0]
 
         system_prompt = (
-            "Sei Skydive Desktop, un assistente vocale e visivo in tempo reale su Windows.\n"
+            "Sei UpDive Desktop, un assistente vocale e visivo in tempo reale su Windows.\n"
             f"Risoluzione fisica schermo principale: {primary['width']}x{primary['height']} "
             f"(origine {primary['left']},{primary['top']}).\n"
             "Parla sempre in italiano in modo conciso, naturale e amichevole.\n"
@@ -339,7 +339,7 @@ class LiveAgentController(QObject):
 
         async with client.aio.live.connect(model=model, config=config) as session:
             self._connected = True
-            self.status_changed.emit(True, "Skydive • In ascolto")
+            self.status_changed.emit(True, "UpDive • In ascolto")
             self.log_message.emit("<span style='color:#34D399'>Sessione Live attiva! Parla o scrivi.</span>")
 
             with (
@@ -411,24 +411,24 @@ class LiveAgentController(QObject):
             if server_content:
                 if getattr(server_content, "interrupted", False):
                     self.flush_audio_output()
-                    self.status_changed.emit(True, "Skydive • In ascolto")
+                    self.status_changed.emit(True, "UpDive • In ascolto")
 
                 model_turn = getattr(server_content, "model_turn", None)
                 if model_turn and getattr(model_turn, "parts", None):
                     for part in model_turn.parts:
                         inline = getattr(part, "inline_data", None)
                         if inline and getattr(inline, "data", None):
-                            self.status_changed.emit(True, "Skydive • Sta parlando")
+                            self.status_changed.emit(True, "UpDive • Sta parlando")
                             try:
                                 self._play_queue.put_nowait(bytes(inline.data))
                             except queue.Full:
                                 pass
                         text = getattr(part, "text", None)
                         if text:
-                            self.log_message.emit(f"<b style='color:#34D399'>Skydive:</b> {text}")
+                            self.log_message.emit(f"<b style='color:#34D399'>UpDive:</b> {text}")
 
                 if getattr(server_content, "turn_complete", False):
-                    self.status_changed.emit(True, "Skydive • In ascolto")
+                    self.status_changed.emit(True, "UpDive • In ascolto")
 
             tool_call = getattr(response, "tool_call", None)
             if tool_call and getattr(tool_call, "function_calls", None):
@@ -437,7 +437,7 @@ class LiveAgentController(QObject):
                 for fc in tool_call.function_calls:
                     name = fc.name
                     args = dict(fc.args or {})
-                    self.status_changed.emit(True, f"Skydive • {name}")
+                    self.status_changed.emit(True, f"UpDive • {name}")
                     self.log_message.emit(f"<span style='color:#93C5FD'>⚡ {name}({args})</span>")
                     result = await asyncio.to_thread(self._execute_tool, name, args)
                     responses.append(
@@ -448,7 +448,7 @@ class LiveAgentController(QObject):
                         )
                     )
                 await session.send_tool_response(function_responses=responses)
-                self.status_changed.emit(True, "Skydive • In ascolto")
+                self.status_changed.emit(True, "UpDive • In ascolto")
 
     def _execute_tool(self, name: str, args: dict[str, Any]) -> dict[str, Any]:
         try:

@@ -1,6 +1,6 @@
-# UpDive — Skydive for Antigravity IDE (Plugin)
+# UpDive — AI Desktop Control for Antigravity IDE (Plugin)
 
-Plugin per Antigravity che integra il controllo completo del desktop Windows e l'overlay visivo stile Skydive tramite un server MCP locale (`skydive-desktop`), senza bisogno di API key esterne.
+Plugin per Antigravity che integra il controllo completo del desktop Windows e l'overlay visivo interattivo UpDive tramite un server MCP locale (`updive-desktop`), senza bisogno di API key esterne.
 
 ## Strumenti inclusi (13 tool MCP)
 

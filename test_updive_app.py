@@ -1,5 +1,5 @@
 """
-Automated verification test for Skydive Desktop:
+Automated verification test for UpDive Desktop:
 - Gemini Live API tool declarations & LiveConnectConfig schema validation
 - Audio input/output device enumeration (sounddevice)
 - PySide6 ScreenOverlay (glowing border, dedicated AI cursor, ripple, box + arrow annotations)
@@ -23,7 +23,7 @@ from input_guard import InputGuard
 from live_agent import LiveAgentController, build_tool_declarations
 from overlay_ui import FloatingBar, ScreenOverlay, load_config
 
-OUT_SHOT = Path(__file__).resolve().parent / "skydive_ui_verification.jpg"
+OUT_SHOT = Path(__file__).resolve().parent / "updive_ui_verification.jpg"
 
 
 def main() -> int:
@@ -75,17 +75,17 @@ def main() -> int:
         w, h = mon["width"], mon["height"]
 
         overlay.set_live_active(True, "#38BDF8")
-        bar.set_live_state(True, "Skydive • In ascolto (Test)")
+        bar.set_live_state(True, "UpDive • In ascolto (Test)")
         bar.set_audio_level(0.75, "#38BDF8")
 
-        # Draw sample Skydive annotations + dedicated AI cursor + click ripple
+        # Draw sample UpDive annotations + dedicated AI cursor + click ripple
         overlay.add_annotation(
             kind="box",
             x=int(w * 0.32),
             y=int(h * 0.28),
             width=int(w * 0.24),
             height=int(h * 0.12),
-            label="Area evidenziata da Skydive",
+            label="Area evidenziata da UpDive",
             color="#38BDF8",
             duration=8.0,
         )
@@ -105,7 +105,7 @@ def main() -> int:
         jpeg_bytes, meta = engine.capture_screen_jpeg(monitor=1, max_width=1440, quality=85)
         OUT_SHOT.write_bytes(jpeg_bytes)
         assert OUT_SHOT.exists() and OUT_SHOT.stat().st_size > 10000
-        print(f"4) OK - Captured Skydive UI + Overlay screenshot: {OUT_SHOT} ({OUT_SHOT.stat().st_size} bytes, {meta['width']}x{meta['height']})")
+        print(f"4) OK - Captured UpDive UI + Overlay screenshot: {OUT_SHOT} ({OUT_SHOT.stat().st_size} bytes, {meta['width']}x{meta['height']})")
 
         # Test instant stop_event cancellation
         engine.request_stop()
@@ -119,7 +119,7 @@ def main() -> int:
         agent.stop()
         overlay.close()
         bar.close()
-        print("\nALL SKYDIVE DESKTOP TESTS PASSED!")
+        print("\nALL UPDIVE DESKTOP TESTS PASSED!")
         app.quit()
 
     QTimer.singleShot(350, _stage_visuals)

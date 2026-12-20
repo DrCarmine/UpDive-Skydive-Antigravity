@@ -1,5 +1,5 @@
 """
-Skydive Desktop — Full standalone Skydive-style assistant for Windows.
+UpDive Desktop — Full standalone UpDive-style assistant for Windows.
 
 Combines:
 - Full-screen transparent click-through overlay (glowing border, dedicated AI cursor, annotations)
@@ -121,7 +121,7 @@ def main() -> int:
     guard.start()
 
     bar.append_log(
-        "<b>Skydive Desktop pronto.</b> Premi <b>▶ Avvia Live</b> per iniziare "
+        "<b>UpDive Desktop pronto.</b> Premi <b>▶ Avvia Live</b> per iniziare "
         "(o <b>⚙</b> per inserire la GEMINI_API_KEY). Scorciatoie: <b>Ctrl+Alt+Space</b> / <b>Esc</b>."
     )
 

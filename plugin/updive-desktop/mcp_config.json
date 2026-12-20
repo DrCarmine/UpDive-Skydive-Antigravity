@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "skydive-desktop": {
+    "updive-desktop": {
       "command": "<PATH_TO_REPO>\\.venv\\Scripts\\python.exe",
       "args": [
         "<PATH_TO_REPO>\\server.py"

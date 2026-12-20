@@ -1,6 +1,6 @@
-# UpDive — Skydive for Antigravity IDE
+# UpDive — AI Desktop Control for Antigravity IDE
 
-**UpDive** è un plugin per **Antigravity IDE** (con app standalone opzionale) che porta l'esperienza di controllo desktop stile **Skydive** su Windows: visione dello schermo, **Windows UI Automation**, overlay trasparente interattivo, cursore AI dedicato, annotazioni visive e controllo vocale hands-free — **senza alcuna API key esterna** quando usato tramite Antigravity.
+**UpDive** è un plugin per **Antigravity IDE** (con app standalone opzionale) che porta l'esperienza di controllo desktop interattivo in tempo reale su Windows: visione dello schermo, **Windows UI Automation**, overlay trasparente interattivo, cursore AI dedicato, annotazioni visive e controllo vocale hands-free — **senza alcuna API key esterna** quando usato tramite Antigravity.
 
 ---
 
@@ -11,7 +11,7 @@
   * **Visione & UI Automation**: `get_screen_info`, `take_screenshot`, `list_windows`, `inspect_ui_tree` (coordinate fisiche esatte dei controlli UI di Windows, Per-Monitor DPI Aware v2).
   * **Gestione Finestre & App**: `focus_window`, `launch_app`, `wait`.
   * **Mouse & Tastiera**: `mouse_action` (`move`, `click`, `double_click`, `right_click`, `drag`, `scroll`) e `keyboard_action` (`type_text` con pieno supporto Unicode/italiano, `press_key`, `hotkey`).
-  * **Overlay Interattivo Skydive**: `draw_annotation` (riquadri, cerchi, frecce, etichette), `clear_annotations`, `set_overlay`.
+  * **Overlay Interattivo UpDive**: `draw_annotation` (riquadri, cerchi, frecce, etichette), `clear_annotations`, `set_overlay`.
   * **Voce Locale**: `speak` (sintesi vocale locale Windows SAPI5, nessuna API esterna).
 * **Overlay Trasparente Click-Through (`PySide6`)**:
   * Bordo luminoso attorno allo schermo quando l'agente è attivo.
@@ -23,7 +23,7 @@
   * **FailSafe `(0, 0)`**: spostare il cursore nell'angolo in alto a sinistra blocca subito mouse e tastiera.
   * **Regole di sicurezza integrate (`AGENTS.md`)**: conferma obbligatoria prima di azioni irreversibili (cancellazioni, invio email/messaggi, pagamenti, modifiche di sicurezza).
 * **Modalità Standalone Gemini Live (opzionale)**:
-  * Avviabile con `Avvia_Skydive.bat` / `skydive_app.py` per streaming audio+video bidirezionale continuo tramite `GEMINI_API_KEY`.
+  * Avviabile con `Avvia_UpDive.bat` / `updive_app.py` per streaming audio+video bidirezionale continuo tramite `GEMINI_API_KEY`.
 
 ---
 
@@ -46,7 +46,7 @@
    ```powershell
    .\install.ps1
    ```
-   Lo script crea automaticamente l'ambiente virtuale `.venv`, installa le dipendenze da `requirements.txt` e installa il plugin in `%USERPROFILE%\.gemini\config\plugins\skydive-desktop` configurando i percorsi locali corretti.
+   Lo script crea automaticamente l'ambiente virtuale `.venv`, installa le dipendenze da `requirements.txt` e installa il plugin in `%USERPROFILE%\.gemini\config\plugins\updive-desktop` configurando i percorsi locali corretti.
 3. **Riavvia Antigravity IDE una sola volta** per caricare il nuovo server MCP.
 
 ---
@@ -55,7 +55,7 @@
 
 Una volta riavviato Antigravity, il plugin è già attivo globalmente in tutte le chat.
 
-* Digita **`/skydive-desktop`** per attivare l'overlay e iniziare una sessione interattiva, oppure chiedi direttamente in chat:
+* Digita **`/updive-desktop`** per attivare l'overlay e iniziare una sessione interattiva, oppure chiedi direttamente in chat:
   * *"Elenca le finestre aperte e fai uno screenshot"*
   * *"Apri PowerPoint e crea una presentazione..."*
   * *"Apri la Calcolatrice e calcola 245 × 18"*
@@ -74,12 +74,12 @@ UpDive/
 ├── overlay_ui.py              # Componenti grafici PySide6 (ScreenOverlay, FloatingBar, Settings)
 ├── input_guard.py             # Hotkey globali (Ctrl+Alt+Space, Esc) e override fisico del mouse
 ├── live_agent.py              # Agente Gemini Live API opzionale (streaming audio/video)
-├── skydive_app.py             # Entry point app standalone (modalità Gemini Live)
-├── Avvia_Skydive.bat          # Launcher rapido per l'app standalone
+├── updive_app.py             # Entry point app standalone (modalità Gemini Live)
+├── Avvia_UpDive.bat          # Launcher rapido per l'app standalone
 ├── install.ps1                # Installer automatico Windows per Antigravity IDE
 ├── requirements.txt           # Dipendenze Python
 ├── plugin/
-│   └── skydive-desktop/       # Bundle plugin Antigravity (plugin.json, SKILL.md, AGENTS.md, mcp_config.json)
+│   └── updive-desktop/       # Bundle plugin Antigravity (plugin.json, SKILL.md, AGENTS.md, mcp_config.json)
 └── test_*.py                  # Suite di test end-to-end (MCP, overlay, UI)
 ```
 
@@ -92,7 +92,7 @@ Dopo l'installazione puoi verificare il funzionamento end-to-end con:
 ```powershell
 .\.venv\Scripts\python.exe test_mcp.py
 .\.venv\Scripts\python.exe test_mcp_overlay.py
-.\.venv\Scripts\python.exe test_skydive_app.py
+.\.venv\Scripts\python.exe test_updive_app.py
 ```
 
 ---

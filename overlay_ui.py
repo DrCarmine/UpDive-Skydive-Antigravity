@@ -1,5 +1,5 @@
 """
-Skydive-style Windows UI built with PySide6:
+UpDive-style Windows UI built with PySide6:
 1. ScreenOverlay: full-screen transparent, click-through layer with glowing active border,
    dedicated animated AI cursor + click ripples, and on-screen annotations (box/circle/arrow/label).
 2. FloatingBar: sleek always-on-top draggable glassmorphic pill with live voice waveform,
@@ -35,7 +35,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-CONFIG_PATH = Path(__file__).resolve().parent / "skydive_config.json"
+CONFIG_PATH = Path(__file__).resolve().parent / "updive_config.json"
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "api_key": "",
@@ -111,7 +111,7 @@ class ScreenOverlay(QWidget):
 
     def __init__(self) -> None:
         super().__init__()
-        self.setWindowTitle("SkydiveOverlay")
+        self.setWindowTitle("UpDiveOverlay")
         self.setWindowFlags(
             Qt.WindowType.FramelessWindowHint
             | Qt.WindowType.WindowStaysOnTopHint
@@ -328,7 +328,7 @@ class ScreenOverlay(QWidget):
             painter.setBrush(Qt.BrushStyle.NoBrush)
             painter.drawEllipse(QPointF(rip.x, rip.y), radius, radius)
 
-        # 4. Dedicated glowing "Skydive" AI cursor
+        # 4. Dedicated glowing "UpDive" AI cursor
         if self._cursor_visible:
             cx, cy = self._cursor_x, self._cursor_y
             # Glow halo
@@ -353,7 +353,7 @@ class ScreenOverlay(QWidget):
             painter.setBrush(QBrush(QColor("#0EA5E9")))
             painter.drawPolygon(poly)
 
-            # "Skydive" badge next to cursor
+            # "UpDive" badge next to cursor
             font = QFont("Segoe UI", 8, QFont.Weight.Bold)
             painter.setFont(font)
             badge = QRectF(cx + 16, cy + 16, 56, 18)
@@ -361,7 +361,7 @@ class ScreenOverlay(QWidget):
             painter.setBrush(QBrush(QColor(14, 165, 233, 230)))
             painter.drawRoundedRect(badge, 6, 6)
             painter.setPen(QColor("#FFFFFF"))
-            painter.drawText(badge, Qt.AlignmentFlag.AlignCenter, "Skydive")
+            painter.drawText(badge, Qt.AlignmentFlag.AlignCenter, "UpDive")
 
 
 # ---------------------------------------------------------------------------
@@ -407,7 +407,7 @@ class AudioWaveWidget(QWidget):
 class SettingsDialog(QDialog):
     def __init__(self, config: dict[str, Any], parent: QWidget | None = None) -> None:
         super().__init__(parent)
-        self.setWindowTitle("Impostazioni Skydive Desktop")
+        self.setWindowTitle("Impostazioni UpDive Desktop")
         self.setMinimumWidth(460)
         self.setStyleSheet(
             """
@@ -506,7 +506,7 @@ class SettingsDialog(QDialog):
 
 
 # ---------------------------------------------------------------------------
-# Sleek Floating Control Bar (Skydive-style pill)
+# Sleek Floating Control Bar (UpDive-style pill)
 # ---------------------------------------------------------------------------
 
 
@@ -527,7 +527,7 @@ class FloatingBar(QWidget):
         self._mic_enabled = True
         self._screen_enabled = True
 
-        self.setWindowTitle("SkydiveBar")
+        self.setWindowTitle("UpDiveBar")
         self.setWindowFlags(
             Qt.WindowType.FramelessWindowHint
             | Qt.WindowType.WindowStaysOnTopHint
@@ -601,7 +601,7 @@ class FloatingBar(QWidget):
         self.wave = AudioWaveWidget()
         row.addWidget(self.wave)
 
-        self.status_label = QLabel("Skydive • Pronto")
+        self.status_label = QLabel("UpDive • Pronto")
         self.status_label.setStyleSheet(
             "color: #E2E8F0; font-family: 'Segoe UI'; font-size: 12px; font-weight: 600; padding-right: 4px;"
         )
@@ -654,7 +654,7 @@ class FloatingBar(QWidget):
         row.addWidget(self.settings_btn)
 
         self.close_btn = QPushButton("✕")
-        self.close_btn.setToolTip("Chiudi Skydive Desktop")
+        self.close_btn.setToolTip("Chiudi UpDive Desktop")
         self.close_btn.setFixedWidth(32)
         self.close_btn.clicked.connect(self.quit_requested.emit)
         row.addWidget(self.close_btn)

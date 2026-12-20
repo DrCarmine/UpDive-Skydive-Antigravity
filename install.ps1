@@ -1,9 +1,9 @@
 <#
 .SYNOPSIS
-  Installs "UpDive - Skydive for Antigravity IDE" on Windows.
+  Installs "UpDive — AI Desktop Control for Antigravity IDE" on Windows.
 .DESCRIPTION
   1. Creates a local Python virtual environment (.venv) and installs requirements.txt.
-  2. Installs the Antigravity plugin bundle into %USERPROFILE%\.gemini\config\plugins\skydive-desktop
+  2. Installs the Antigravity plugin bundle into %USERPROFILE%\.gemini\config\plugins\updive-desktop
      with mcp_config.json automatically configured to this repository's local paths.
 #>
 
@@ -15,7 +15,7 @@ $PythonExe = Join-Path $VenvDir "Scripts\python.exe"
 $PipExe = Join-Path $VenvDir "Scripts\pip.exe"
 $ServerPy = Join-Path $RepoDir "server.py"
 
-Write-Host "=== UpDive - Skydive for Antigravity IDE Installer ===" -ForegroundColor Cyan
+Write-Host "=== UpDive — AI Desktop Control for Antigravity IDE Installer ===" -ForegroundColor Cyan
 
 if (-not (Test-Path $PythonExe)) {
     Write-Host "[1/3] Creating Python virtual environment (.venv)..." -ForegroundColor Yellow
@@ -29,15 +29,15 @@ Write-Host "[2/3] Installing Python dependencies..." -ForegroundColor Yellow
 & $PipExe install -r (Join-Path $RepoDir "requirements.txt")
 
 Write-Host "[3/3] Installing Antigravity plugin bundle..." -ForegroundColor Yellow
-$PluginSrc = Join-Path $RepoDir "plugin\skydive-desktop"
-$PluginDst = Join-Path $env:USERPROFILE ".gemini\config\plugins\skydive-desktop"
+$PluginSrc = Join-Path $RepoDir "plugin\updive-desktop"
+$PluginDst = Join-Path $env:USERPROFILE ".gemini\config\plugins\updive-desktop"
 
 New-Item -ItemType Directory -Force -Path $PluginDst | Out-Null
 Copy-Item -Path (Join-Path $PluginSrc "*") -Destination $PluginDst -Recurse -Force
 
 $McpConfig = @{
     mcpServers = @{
-        "skydive-desktop" = @{
+        "updive-desktop" = @{
             command = $PythonExe
             args    = @($ServerPy)
         }
@@ -49,4 +49,4 @@ Set-Content -Path (Join-Path $PluginDst "mcp_config.json") -Value $McpConfig -En
 Write-Host ""
 Write-Host "Installation complete!" -ForegroundColor Green
 Write-Host "Plugin installed to: $PluginDst"
-Write-Host "Restart Antigravity IDE once, then type /skydive-desktop or ask Antigravity to control any Windows app."
+Write-Host "Restart Antigravity IDE once, then type /updive-desktop or ask Antigravity to control any Windows app."
