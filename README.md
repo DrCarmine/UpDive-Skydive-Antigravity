@@ -1,8 +1,8 @@
-# UpDive — Skydive-like AI Desktop Control for Antigravity IDE
+# Skydive for Antigravity IDE (UpDive) — Open-Source AI Desktop Control
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white)](https://github.com/DrCarmine/UpDive)
-[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://github.com/DrCarmine/UpDive)
-[![MCP](https://img.shields.io/badge/Protocol-MCP%2013%20Tools-38BDF8)](https://github.com/DrCarmine/UpDive)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white)](https://github.com/DrCarmine/UpDive-Skydive-Antigravity)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://github.com/DrCarmine/UpDive-Skydive-Antigravity)
+[![MCP](https://img.shields.io/badge/Protocol-MCP%2013%20Tools-38BDF8)](https://github.com/DrCarmine/UpDive-Skydive-Antigravity)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E.svg)](LICENSE)
 
 > **Language / Lingua**: [English](#-english) • [Italiano](#-italiano)
@@ -10,8 +10,8 @@
 ![UpDive Overlay & Floating Bar Demo](assets/updive_demo.png)
 
 ### Live Demo / Demo dal vivo
-* **Watch Demo Video (MP4 — 1920×1200, English PowerPoint created live)**: [UpDive_Demo_EN.mp4](https://github.com/DrCarmine/UpDive/releases/download/v1.0.0/UpDive_Demo_EN.mp4) *(also in [`assets/UpDive_Demo_EN.mp4`](assets/UpDive_Demo_EN.mp4))*
-* **Download Generated Presentation (PPTX)**: [UpDive_Demo_EN.pptx](https://github.com/DrCarmine/UpDive/releases/download/v1.0.0/UpDive_Demo_EN.pptx) *(also in [`assets/UpDive_Demo_EN.pptx`](assets/UpDive_Demo_EN.pptx))*
+* **Watch Demo Video (MP4 — 1920×1200, English PowerPoint created live)**: [UpDive_Demo_EN.mp4](https://github.com/DrCarmine/UpDive-Skydive-Antigravity/releases/download/v1.0.0/UpDive_Demo_EN.mp4) *(also in [`assets/UpDive_Demo_EN.mp4`](assets/UpDive_Demo_EN.mp4))*
+* **Download Generated Presentation (PPTX)**: [UpDive_Demo_EN.pptx](https://github.com/DrCarmine/UpDive-Skydive-Antigravity/releases/download/v1.0.0/UpDive_Demo_EN.pptx) *(also in [`assets/UpDive_Demo_EN.pptx`](assets/UpDive_Demo_EN.pptx))*
 
 ---
 
@@ -43,8 +43,8 @@
 ### Quick Install (Windows 10/11)
 
 ```powershell
-git clone https://github.com/DrCarmine/UpDive.git
-cd UpDive
+git clone https://github.com/DrCarmine/UpDive-Skydive-Antigravity.git
+cd UpDive-Skydive-Antigravity
 .\install.ps1
 ```
 
