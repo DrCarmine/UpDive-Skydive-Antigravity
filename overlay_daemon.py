@@ -617,6 +617,8 @@ def main() -> int:
                 except Exception:
                     pass
 
+                # Clear any previous Stop/Override state since the user just issued a new command
+                engine_stub.clear_stop()
                 # Prevent InputGuard false-positives while we focus, click, paste & restore
                 engine_stub.ai_moving_until = time.monotonic() + 1.8
                 try:
@@ -678,6 +680,7 @@ def main() -> int:
 
     def _on_voice_toggled(checked: bool) -> None:
         if checked:
+            _clear_stop_flag()
             _capture_foreground_app()
             bar.set_status("🔴 In ascolto...", "#38BDF8")
         else:
@@ -699,6 +702,7 @@ def main() -> int:
         bar.set_status(f"STOP • {reason}", "#EF4444")
 
     def _clear_stop_flag() -> None:
+        engine_stub.clear_stop()
         try:
             if STOP_FLAG_PATH.exists():
                 STOP_FLAG_PATH.unlink()

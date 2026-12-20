@@ -11,3 +11,4 @@ sounddevice>=0.5.0
 numpy>=2.0.0
 pynput>=1.7.7
 SpeechRecognition>=3.10.0
+SpeechRecognition>=3.10.0
