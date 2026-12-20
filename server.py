@@ -70,9 +70,10 @@ def _send_overlay_raw(payload: dict[str, Any], timeout: float = 0.6) -> bool:
 def _ensure_overlay_running() -> bool:
     if _send_overlay_raw({"cmd": "ping"}, timeout=0.25):
         return True
-    python_dir = Path(sys.executable).parent
-    pythonw = python_dir / "pythonw.exe"
-    exe = str(pythonw if pythonw.exists() else sys.executable)
+    # Use python.exe with CREATE_NO_WINDOW (not pythonw.exe + DETACHED_PROCESS),
+    # because child processes like SpeechRecognition's flac-win32.exe fail with
+    # WinError 50 (ERROR_NOT_SUPPORTED) when spawned from a detached pythonw.exe.
+    exe = sys.executable
     try:
         subprocess.Popen(
             [exe, str(OVERLAY_SCRIPT)],
@@ -80,7 +81,7 @@ def _ensure_overlay_running() -> bool:
             stdin=subprocess.DEVNULL,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
-            creationflags=subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP,
+            creationflags=subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP,
         )
     except Exception:
         return False
